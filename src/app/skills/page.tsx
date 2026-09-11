@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   title: "Skills",
   description:
     "Discover Alok Yadav's tech stack and skills: React, Next.js, Node.js, TypeScript, MongoDB, Python, and more. A versatile Full Stack Developer proficient in 10+ technologies.",
+  keywords: ["Alok Yadav skills", "Alok Yadav tech stack", "Alok Yadav React", "Alok Yadav Next.js", "Alok Yadav Node.js", "Full Stack skills"],
   alternates: { canonical: "https://alokyadav.me/skills" },
   openGraph: {
     title: "Technical Skills | Alok Yadav",

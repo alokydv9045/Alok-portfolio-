@@ -10,10 +10,10 @@ export default function AboutSection() {
   const profile = profileInfo;
 
   return (
-    <div id="about" className="max-w-6xl mx-auto px-6 pt-20 relative z-10 scroll-mt-20">
+    <section id="about" aria-label="About Alok Yadav" className="max-w-6xl mx-auto px-6 pt-20 relative z-10 scroll-mt-20">
       <div className="grid md:grid-cols-2 gap-12 items-center">
         <div className="space-y-6">
-          <AnimatedHeading as="h1" className="text-5xl md:text-6xl font-bold text-white tracking-tight">
+          <AnimatedHeading as="h2" className="text-5xl md:text-6xl font-bold text-white tracking-tight">
             <TypingAnimation text="About Me" delay={0.1} highlight="Me" />
           </AnimatedHeading>
           <p className="text-lg text-gray-400 leading-relaxed text-justify">
@@ -26,7 +26,7 @@ export default function AboutSection() {
         <div className="relative h-[300px] lg:h-[380px] w-[85%] max-w-[340px] mx-auto rounded-3xl overflow-hidden glass-card border border-white/10">
           <Image 
             src="/alok-2.jpeg"
-            alt="About me"
+            alt="Alok Yadav - Full Stack Developer and Startup Builder from Bareilly, India"
             fill
             priority
             sizes="(max-width: 768px) 100vw, 50vw"
@@ -59,6 +59,6 @@ export default function AboutSection() {
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 }

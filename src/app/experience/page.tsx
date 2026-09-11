@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   title: "Experience",
   description:
     "Explore Alok Yadav's professional work experience as a Tech Associate at Invertis Innovation & Incubation and other roles, showcasing his journey in full stack development and startup building.",
+  keywords: ["Alok Yadav experience", "Alok Yadav work", "Alok Yadav Invertis", "Alok Yadav Tech Associate", "Alok Yadav startup builder"],
   alternates: { canonical: "https://alokyadav.me/experience" },
   openGraph: {
     title: "Work Experience | Alok Yadav",

@@ -22,7 +22,7 @@ export default function Navbar() {
   ];
 
   return (
-    <nav className="w-full max-w-7xl mx-auto px-6 py-6 flex items-center justify-between relative z-50">
+    <nav aria-label="Main navigation" className="w-full max-w-7xl mx-auto px-6 py-6 flex items-center justify-between relative z-50">
       <div className="text-2xl font-bold tracking-tighter font-mono">
         <Link href="/">
           <span className="text-gradient">&lt; /&gt;</span>

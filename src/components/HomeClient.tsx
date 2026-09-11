@@ -17,7 +17,7 @@ export default function HomeClient({ data }: { data: { profile: ProfileInfo; sta
   const iconOpacity = useTransform(scrollY, [0, 300], [1, 0]);
 
   return (
-    <main className="min-h-screen relative overflow-hidden pb-16 lg:pb-32">
+    <section aria-label="Hero" className="min-h-screen relative overflow-hidden pb-16 lg:pb-32">
       {/* Background Ripple Grid */}
       <div className="absolute inset-0 z-0">
         <RippleGrid
@@ -107,7 +107,7 @@ export default function HomeClient({ data }: { data: { profile: ProfileInfo; sta
             <div className="relative w-full rounded-3xl overflow-hidden border border-white/10 flex items-end justify-center bg-card hover:border-neon-blue/30 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_10px_30px_-10px_rgba(0,210,255,0.1)]">
               <Image 
                 src="/alok-namecard.jpeg" 
-                alt="Alok Yadav" 
+                alt="Alok Yadav - Tech Associate and Full Stack Developer" 
                 width={1135}
                 height={1600}
                 sizes="(max-width: 768px) 100vw, 50vw"
@@ -171,7 +171,7 @@ export default function HomeClient({ data }: { data: { profile: ProfileInfo; sta
         <div className="grid lg:grid-cols-3 gap-8 lg:gap-12">
           
           {/* What I Do */}
-          <div className="lg:col-span-2">
+          <section aria-label="Services" className="lg:col-span-2">
             <div className="flex items-center gap-2 mb-6 lg:mb-8">
               <Zap className="w-6 h-6 text-yellow-400" />
               <AnimatedHeading as="h2" className="text-2xl sm:text-3xl font-bold text-white">
@@ -205,10 +205,10 @@ export default function HomeClient({ data }: { data: { profile: ProfileInfo; sta
                 </motion.div>
               ))}
             </div>
-          </div>
+          </section>
 
           {/* Current Focus */}
-          <div className="lg:col-span-1">
+          <section aria-label="Current Focus" className="lg:col-span-1">
             <div className="flex items-center gap-2 mb-4 sm:mb-6 lg:mb-8">
               <Target className="w-6 h-6 text-neon-blue" />
               <h2 className="text-2xl sm:text-3xl font-bold text-white">
@@ -243,12 +243,12 @@ export default function HomeClient({ data }: { data: { profile: ProfileInfo; sta
                 </motion.div>
               ))}
             </div>
-          </div>
+          </section>
 
         </div>
       </div>
 
 
-    </main>
+    </section>
   );
 }

@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   title: "Education",
   description:
     "Alok Yadav's academic background and educational qualifications. Computer Science graduate with hands-on training in Full Stack Web Development and Software Engineering.",
+  keywords: ["Alok Yadav education", "Alok Yadav Invertis University", "Alok Yadav BCA", "Alok Yadav degree", "Computer Science graduate"],
   alternates: { canonical: "https://alokyadav.me/education" },
   openGraph: {
     title: "Education | Alok Yadav",

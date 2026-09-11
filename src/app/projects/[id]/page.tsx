@@ -86,12 +86,42 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
     keywords: project.techStack.join(", "),
   };
 
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": siteUrl
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Projects",
+        "item": `${siteUrl}/projects`
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": project.title,
+        "item": `${siteUrl}/projects/${project.id}`
+      }
+    ]
+  };
+
   return (
     <div className="bg-[#0A101E] min-h-screen text-white selection:bg-neon-blue/30 selection:text-white">
       <Script
         id={`schema-project-${project.id}`}
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(projectSchema) }}
+      />
+      <Script
+        id={`schema-breadcrumb-${project.id}`}
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
       <Navbar />
       <main className="pt-32 pb-20 px-6 relative z-10">
@@ -120,7 +150,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
             <div className="relative w-full h-[300px] md:h-[500px] rounded-3xl overflow-hidden glass-card border border-white/10 group">
               <Image 
                 src={project.imageUrl} 
-                alt={project.title}
+                alt={`${project.title} - Built by Alok Yadav`}
                 fill
                 className="object-cover group-hover:scale-105 transition-transform duration-700"
                 priority

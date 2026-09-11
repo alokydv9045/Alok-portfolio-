@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   title: "Contact",
   description:
     "Get in touch with Alok Yadav – Full Stack Developer & Startup Builder. Available for freelance projects, collaborations, and full-time opportunities. Reach out via email or LinkedIn.",
+  keywords: ["Contact Alok Yadav", "Hire Alok Yadav", "Alok Yadav email", "Alok Yadav LinkedIn", "Alok Yadav freelance", "Alok Yadav collaborate"],
   alternates: { canonical: "https://alokyadav.me/contact" },
   openGraph: {
     title: "Contact Alok Yadav | Full Stack Developer",

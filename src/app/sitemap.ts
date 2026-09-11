@@ -11,12 +11,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 1.0,
+      images: [`${siteUrl}/alok-namecard.jpeg`],
     },
     {
       url: `${siteUrl}/about`,
       lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.8,
+      images: [`${siteUrl}/alok-2.jpeg`],
     },
     {
       url: `${siteUrl}/projects`,
@@ -62,6 +64,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: new Date(),
     changeFrequency: "monthly" as const,
     priority: 0.8,
+    images: project.imageUrl ? [`${siteUrl}${project.imageUrl}`] : undefined,
   }));
 
   return [...staticPages, ...projectPages];

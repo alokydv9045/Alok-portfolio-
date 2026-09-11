@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   title: "About",
   description:
     "Learn more about Alok Yadav – a Full Stack Developer and Startup Builder from India. Discover his background, skills, and passion for building impactful digital products.",
+  keywords: ["Alok Yadav", "About Alok Yadav", "Alok Yadav developer", "Alok Yadav portfolio", "Full Stack Developer", "Startup Builder"],
   alternates: { canonical: "https://alokyadav.me/about" },
   openGraph: {
     title: "About Alok Yadav | Full Stack Developer",

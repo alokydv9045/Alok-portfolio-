@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   title: "Projects",
   description:
     "Explore Alok Yadav's portfolio of 50+ projects – scalable web applications, startup platforms, and intelligent software systems built with React, Next.js, Node.js, and MongoDB.",
+  keywords: ["Alok Yadav projects", "Alok Yadav portfolio", "Alok Yadav web apps", "Alok Yadav startups", "Full Stack projects", "MERN stack projects"],
   alternates: { canonical: "https://alokyadav.me/projects" },
   openGraph: {
     title: "Projects by Alok Yadav | Full Stack Developer",

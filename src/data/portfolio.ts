@@ -113,7 +113,7 @@ export const techSkills: TechSkill[] = [
   { id: "15", name: "Java", category: "Languages" },
   { id: "16", name: "Python", category: "Languages" },
   { id: "17", name: "SQL", category: "Languages" },
-  { id: "18", name: "C++ (DSA)", category: "Languages" },
+  { id: "18", name: "DSA", category: "Languages" },
 
   // ─── Core & Specialized (6 items) ───
   { id: "19", name: "Data Structures & Algorithms", category: "Core" },

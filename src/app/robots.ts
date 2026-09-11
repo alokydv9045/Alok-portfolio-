@@ -13,6 +13,11 @@ export default function robots(): MetadataRoute.Robots {
         allow: "/",
         disallow: [],
       },
+      {
+        userAgent: "Bingbot",
+        allow: "/",
+        crawlDelay: 2,
+      },
     ],
     sitemap: "https://alokyadav.me/sitemap.xml",
     host: "https://alokyadav.me",

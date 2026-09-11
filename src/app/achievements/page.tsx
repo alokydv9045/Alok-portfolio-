@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   title: "Achievements",
   description:
     "View Alok Yadav's certifications, awards, and accomplishments as a Full Stack Developer and Startup Builder. Recognitions from leading organizations in technology and innovation.",
+  keywords: ["Alok Yadav achievements", "Alok Yadav certifications", "Alok Yadav awards", "Alok Yadav Unstop", "Alok Yadav hackathon", "Alok Yadav Google Cloud"],
   alternates: { canonical: "https://alokyadav.me/achievements" },
   openGraph: {
     title: "Achievements & Certifications | Alok Yadav",
