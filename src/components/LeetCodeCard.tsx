@@ -16,6 +16,7 @@ interface LeetCodeStats {
   totalHard: number;
   acceptanceRate: number;
   ranking: number;
+  badges: any[];
 }
 
 export default function LeetCodeCard({ username = "alokyadav9045" }: { username?: string }) {
@@ -39,6 +40,7 @@ export default function LeetCodeCard({ username = "alokyadav9045" }: { username?
             totalHard: json.totalHard,
             acceptanceRate: json.acceptanceRate,
             ranking: json.ranking,
+            badges: json.badges || [],
           });
         }
       } catch (error) {
@@ -140,7 +142,7 @@ export default function LeetCodeCard({ username = "alokyadav9045" }: { username?
                 <div className="flex items-start justify-between mb-6">
                   <div>
                     <div className="text-gray-400 text-xs font-medium uppercase tracking-wider">Badges</div>
-                    <div className="text-white mt-1 text-2xl font-bold">4</div>
+                    <div className="text-white mt-1 text-2xl font-bold">{data.badges?.length || 0}</div>
                   </div>
                   <div className="p-2 bg-white/5 rounded-full hover:bg-white/10 transition-colors">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" className="h-5 w-5 text-gray-400">
@@ -150,34 +152,30 @@ export default function LeetCodeCard({ username = "alokyadav9045" }: { username?
                 </div>
                 
                 <div className="flex items-center justify-center gap-6 mb-4">
-                  <div className="h-14 w-14 group-hover:scale-110 transition-transform duration-300">
-                    <img 
-                      alt="50 Days Badge" 
-                      className="h-full w-full object-contain drop-shadow-[0_0_10px_rgba(255,165,0,0.4)]" 
-                      src="https://assets.leetcode.com/static_assets/others/50_1080_1080.png" 
-                    />
-                  </div>
-                  <div className="h-20 w-20 group-hover:scale-110 transition-transform duration-300 z-10">
-                    <img 
-                      alt="100 Days Badge" 
-                      className="h-full w-full object-contain drop-shadow-[0_0_15px_rgba(255,165,0,0.6)]" 
-                      src="https://assets.leetcode.com/static_assets/others/100_1080_1080.png" 
-                    />
-                  </div>
-                  <div className="h-14 w-14 group-hover:scale-110 transition-transform duration-300">
-                    <img 
-                      alt="Aug LeetCoding Challenge" 
-                      className="h-full w-full object-contain drop-shadow-[0_0_10px_rgba(255,165,0,0.4)]" 
-                      src="https://assets.leetcode.com/static_assets/public/images/badges/2024/gif/2024-08.gif" 
-                      onError={(e) => { e.currentTarget.src = 'https://assets.leetcode.com/static_assets/public/images/badges/dcc-2023-8.png' }}
-                    />
-                  </div>
+                  {data.badges?.slice(0, 3).map((badge: any, index: number) => {
+                    const isCenter = index === 1 || (data.badges.length < 3 && index === 0);
+                    const sizeClass = isCenter ? "h-20 w-20 z-10" : "h-14 w-14";
+                    const shadowOpacity = isCenter ? "0.6" : "0.4";
+                    const shadowBlur = isCenter ? "15px" : "10px";
+                    return (
+                      <div key={badge.id || index} className={`${sizeClass} group-hover:scale-110 transition-transform duration-300`}>
+                        <img 
+                          alt={badge.displayName} 
+                          className={`h-full w-full object-contain drop-shadow-[0_0_${shadowBlur}_rgba(255,165,0,${shadowOpacity})]`} 
+                          src={badge.icon.startsWith('http') ? badge.icon : `https://leetcode.com${badge.icon}`} 
+                          onError={(e) => { e.currentTarget.src = 'https://assets.leetcode.com/static_assets/public/images/badges/dcc-2023-8.png' }}
+                        />
+                      </div>
+                    );
+                  })}
                 </div>
                 
-                <div className="text-center">
-                  <div className="text-gray-400 text-xs uppercase tracking-wider">Most Recent Badge</div>
-                  <div className="text-orange-400 text-sm font-semibold mt-1">100 Days Badge 2026</div>
-                </div>
+                {data.badges && data.badges.length > 0 && (
+                  <div className="text-center">
+                    <div className="text-gray-400 text-xs uppercase tracking-wider">Most Recent Badge</div>
+                    <div className="text-orange-400 text-sm font-semibold mt-1">{data.badges[0].displayName || data.badges[0].shortName}</div>
+                  </div>
+                )}
               </div>
             </>
           ) : (
