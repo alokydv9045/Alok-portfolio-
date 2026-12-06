@@ -1,19 +1,28 @@
 import type { Metadata } from "next";
-import { Outfit, Inter } from "next/font/google";
+import { Geist, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import FloatingContact from "@/components/FloatingContact";
 import Script from "next/script";
-import { Toaster } from "react-hot-toast";
 import SmoothScrolling from "@/components/SmoothScrolling";
 import { Analytics } from "@vercel/analytics/next";
-const outfit = Outfit({
-  variable: "--font-outfit",
+import { MotionConfig } from "framer-motion";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { Toaster } from "@/components/ui/sonner";
+
+const geist = Geist({
+  variable: "--font-geist",
   subsets: ["latin"],
   display: "swap",
 });
 
 const inter = Inter({
   variable: "--font-inter",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
   subsets: ["latin"],
   display: "swap",
 });
@@ -182,7 +191,8 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${outfit.variable} ${inter.variable} h-full antialiased dark`}
+      data-scroll-behavior="smooth"
+      className={`${geist.variable} ${inter.variable} ${jetbrainsMono.variable} h-full antialiased dark`}
       suppressHydrationWarning
     >
       <head>
@@ -196,7 +206,7 @@ export default function RootLayout({
         <meta name="revisit-after" content="7 days" />
         <meta name="rating" content="general" />
         <meta name="google-site-verification" content="YOUR_GOOGLE_SEARCH_CONSOLE_VERIFICATION_CODE" />
-        <link rel="manifest" href="/manifest.json" />
+        <link rel="manifest" href="/manifest.webmanifest" />
       </head>
       <body className="min-h-full flex flex-col" suppressHydrationWarning>
         <Script
@@ -228,10 +238,14 @@ export default function RootLayout({
           </div>
         </noscript>
         <SmoothScrolling>
-          {children}
+          <MotionConfig reducedMotion="user">
+            <TooltipProvider>
+              {children}
+            </TooltipProvider>
+          </MotionConfig>
         </SmoothScrolling>
-        <Toaster position="bottom-right" />
         <FloatingContact />
+        <Toaster position="bottom-right" />
         <Analytics />
       </body>
     </html>

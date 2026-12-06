@@ -1,66 +1,87 @@
 import { achievements } from "@/data/portfolio";
-import { Trophy, Calendar } from "lucide-react";
+import { Award, Calendar, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { AnimatedHeading } from "@/components/ui/AnimatedHeading";
-import { TypingAnimation } from "@/components/ui/TypingAnimation";
+import { CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { SpotlightCard } from "@/components/ui/SpotlightCard";
+import { Badge } from "@/components/ui/badge";
+import { buttonVariants } from "@/components/ui/button";
+import { SectionHeader } from "@/components/ui/SectionHeader";
+import { RevealContent } from "@/components/ui/RevealContent";
 
 export default function AchievementsSection() {
-
   return (
-    <div id="achievements" className="max-w-6xl mx-auto px-6 pt-32 relative z-10 scroll-mt-20">
-      <div className="space-y-4 mb-16 text-center">
-        <AnimatedHeading as="h1" className="text-5xl md:text-6xl font-bold text-white tracking-tight">
-          <TypingAnimation text="My Achievements" delay={0.1} highlight="Achievements" />
-        </AnimatedHeading>
-        <p className="text-xl text-gray-400 max-w-2xl mx-auto">
-          Certifications, awards, and milestones.
-        </p>
-      </div>
+    <section id="achievements" className="max-w-6xl mx-auto px-4 sm:px-6 py-20 lg:py-24 relative z-10 scroll-mt-20">
+      <SectionHeader
+        eyebrow="Recognition"
+        title="My Achievements"
+        highlight="Achievements"
+        description="Certifications, awards, and technical milestones."
+        as="h1"
+      />
 
       {achievements.length === 0 ? (
-        <div className="text-center py-20 glass-card rounded-3xl">
-          <AnimatedHeading as="h2" className="text-2xl text-gray-400">No achievements added yet.</AnimatedHeading>
+        <div className="text-center py-16 surface-card">
+          <p className="text-lg text-zinc-400">No achievements added yet.</p>
         </div>
       ) : (
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {achievements.map((achievement) => (
-            <Card key={achievement.id} className="bg-white/5 border-white/10 hover:border-yellow-500/50 transition-all group flex flex-col h-full">
-              <CardHeader>
-                <div className="w-12 h-12 bg-yellow-500/10 rounded-xl flex items-center justify-center text-yellow-500 mb-4 group-hover:scale-110 transition-transform">
-                  <Trophy className="w-6 h-6" />
+        <RevealContent className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {achievements.map((achievement, index) => (
+            <SpotlightCard key={achievement.id} className="group h-full">
+              <CardHeader className="p-6 pb-3 space-y-3">
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-2.5">
+                    <div className="w-10 h-10 bg-amber-500/10 border border-amber-500/20 rounded-xl flex items-center justify-center text-amber-500 group-hover:bg-amber-500/15 group-hover:border-amber-500/40 transition-colors">
+                      <Award className="w-5 h-5" />
+                    </div>
+                    <span className="text-xs font-mono text-zinc-500 tabular-nums">
+                      #{String(index + 1).padStart(2, "0")}
+                    </span>
+                  </div>
+                  <Badge variant="outline" className="border-zinc-800 bg-zinc-950/70 text-amber-400 font-mono text-xs tabular-nums">
+                    <Calendar className="w-3 h-3 mr-1.5" />
+                    {achievement.date}
+                  </Badge>
                 </div>
-                <CardTitle className="text-white text-xl leading-tight">
-                  {achievement.title}
-                </CardTitle>
-                <div className="flex items-center gap-2 text-yellow-500/80 text-sm mt-2 font-medium">
-                  <Calendar className="w-4 h-4" />
-                  <span>{achievement.date}</span>
+
+                <div className="space-y-1">
+                  <CardTitle className="text-zinc-50 text-lg font-semibold leading-snug group-hover:text-amber-500 transition-colors">
+                    {achievement.title}
+                  </CardTitle>
+                  {achievement.issuer && (
+                    <p className="text-zinc-400 font-medium text-xs">
+                      Issued by <span className="text-zinc-200">{achievement.issuer}</span>
+                    </p>
+                  )}
                 </div>
               </CardHeader>
-              <CardContent>
-                {achievement.issuer && (
-                  <p className="text-neon-blue font-medium mb-2 text-sm">Issued by: {achievement.issuer}</p>
-                )}
-                <p className="text-gray-400 text-sm leading-relaxed mb-4 flex-1">
+
+              <CardContent className="px-6 pb-5 flex-1">
+                <p className="text-zinc-400 text-sm leading-relaxed">
                   {achievement.description}
                 </p>
-                {achievement.link && (
-                  <div className="pt-4 mt-auto border-t border-white/10">
-                    <Link 
-                      href={achievement.link} 
-                      target="_blank"
-                      className="text-sm font-medium text-white hover:text-yellow-400 flex items-center gap-2 transition-colors w-fit"
-                    >
-                      View Credential
-                    </Link>
-                  </div>
-                )}
               </CardContent>
-            </Card>
+
+              {achievement.link && (
+                <CardFooter className="px-6 py-3.5 border-t border-zinc-800/80 mt-auto bg-zinc-950/30">
+                  <Link
+                    href={achievement.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={buttonVariants({
+                      variant: "ghost",
+                      size: "sm",
+                      className: "w-full justify-between text-zinc-300 hover:text-amber-500 hover:bg-amber-500/5 px-2",
+                    })}
+                  >
+                    <span>View Credential</span>
+                    <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </Link>
+                </CardFooter>
+              )}
+            </SpotlightCard>
           ))}
-        </div>
+        </RevealContent>
       )}
-    </div>
+    </section>
   );
 }

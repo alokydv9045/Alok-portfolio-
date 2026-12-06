@@ -67,6 +67,21 @@ export interface Education {
   grade?: string | null;
 }
 
+export interface EventItem {
+  id: string;
+  title: string;
+  slug: string;
+  description: string;
+  year: string;
+  location: string;
+  category: string;
+  focus: string;
+  focusIcon: "brain" | "city" | "code" | "chart" | "trophy" | "users" | "flag";
+  coverImage: string;
+  images: string[];
+  externalLink?: string | null;
+}
+
 // ─── Profile ────────────────────────────────────────────────────────
 export const profileInfo: ProfileInfo = {
   id: "1",
@@ -83,10 +98,10 @@ export const profileInfo: ProfileInfo = {
 
 // ─── Stats ──────────────────────────────────────────────────────────
 export const stats: Stat[] = [
-  { id: "1", label: "Experience", value: "1+ Yrs", icon: "Layout" },
-  { id: "2", label: "Hackathons", value: "5+", icon: "Code" },
+  { id: "1", label: "Experience", value: "1.5+ Yrs", icon: "Layout" },
+  { id: "2", label: "Hackathons", value: "8+", icon: "Code" },
   { id: "3", label: "Technologies", value: "15+", icon: "Zap" },
-  { id: "4", label: "Startup", value: "5+", icon: "Rocket" },
+  { id: "4", label: "Startup Tech Support", value: "5+", icon: "Rocket" },
 ];
 
 // ─── Skills ─────────────────────────────────────────────────────────
@@ -485,5 +500,134 @@ export const educations: Education[] = [
     endDate: "2021",
     description: "Completed high school education.",
     grade: null,
+  },
+];
+
+// ─── Events & Hackathons ─────────────────────────────────────────────
+export const events: EventItem[] = [
+  {
+    id: "1",
+    title: "AI Day Lucknow",
+    slug: "ai-day-lucknow",
+    description: "Participated in AI Day Lucknow, a premier artificial intelligence conference featuring cutting-edge AI technologies, machine learning workshops, and networking with industry experts.",
+    year: "2024",
+    location: "Lucknow, India",
+    category: "AI & ML",
+    focus: "AI & ML Focus",
+    focusIcon: "brain",
+    coverImage: "/images/ai-day-lucknow/IMG-20241021-WA0012.jpg",
+    images: [
+      "/images/ai-day-lucknow/ai-day-cover.jpg",
+      "/images/ai-day-lucknow/20241019_134642.jpg",
+      "/images/ai-day-lucknow/IMG-20241020-WA0008.jpg",
+      "/images/ai-day-lucknow/IMG-20241021-WA0012.jpg"
+    ],
+  },
+  {
+    id: "2",
+    title: "Smart Cities India Expo",
+    slug: "smart-cities-expo",
+    description: "Attended The 10th Smart Cities India Expo, exploring innovative urban technology solutions, IoT implementations, and sustainable city development initiatives.",
+    year: "2024",
+    location: "New Delhi, India",
+    category: "Urban Tech",
+    focus: "Smart Cities Tech",
+    focusIcon: "city",
+    coverImage: "/images/smart-cities-expo/IMG_2181.jpg",
+    images: [
+      "/images/smart-cities-expo/smart-cities-cover.jpg",
+      "/images/smart-cities-expo/IMG_2122.jpg",
+      "/images/smart-cities-expo/IMG_2140.jpg",
+      "/images/smart-cities-expo/IMG_2181.jpg"
+    ],
+  },
+  {
+    id: "3",
+    title: "Inverthon Coding Challenge",
+    slug: "inverthon-coding-challenge",
+    description: "Participated in The Inverthon Coding Challenge, an intensive programming competition testing algorithmic skills, problem-solving abilities, and innovative coding solutions.",
+    year: "2024",
+    location: "Invertis University",
+    category: "Hackathon",
+    focus: "Coding Competition",
+    focusIcon: "code",
+    coverImage: "/images/inverthon-coding-challenge/IMG20250425090547.jpg",
+    images: [
+      "/images/inverthon-coding-challenge/inverthon-cover.jpg",
+      "/images/inverthon-coding-challenge/IMG-20250425-WA0040.jpg",
+      "/images/inverthon-coding-challenge/IMG20250425090547.jpg",
+      "/images/inverthon-coding-challenge/IMG_20250411_095405512.jpg"
+    ],
+  },
+  {
+    id: "4",
+    title: "GfG Data Analytics Workshop",
+    slug: "gfg-data-analytics-workshop",
+    description: "Attended Geeks for Geeks Data Analytics workshop in Noida, focusing on data science fundamentals, statistical analysis, and practical data visualization techniques.",
+    year: "2024",
+    location: "Noida, India",
+    category: "Workshop",
+    focus: "Data Analytics",
+    focusIcon: "chart",
+    coverImage: "/images/gfg-data-analytics-workshop/IMG_20250625_171643_979.webp",
+    images: [
+      "/images/gfg-data-analytics-workshop/gfg-analytics-cover.jpg",
+      "/images/gfg-data-analytics-workshop/IMG_20250613_172321260~2.jpg",
+      "/images/gfg-data-analytics-workshop/IMG_20250625_171643_979.webp"
+    ],
+  },
+  {
+    id: "5",
+    title: "DAV Day Hackathon",
+    slug: "dav-day-hackathon",
+    description: "Participated in DAV Day Hackathon, a 24-hour intensive coding event focused on developing innovative solutions for social and educational challenges.",
+    year: "2024",
+    location: "Masters' Union, Gurugram",
+    category: "Hackathon",
+    focus: "12-Hour Challenge",
+    focusIcon: "trophy",
+    coverImage: "/images/dav-day-hackathon/2H9A1229.JPG",
+    images: [
+      "/images/dav-day-hackathon/dav-hackathon-cover.jpg",
+      "/images/dav-day-hackathon/2H9A1101.JPG",
+      "/images/dav-day-hackathon/2H9A1229.JPG",
+      "/images/dav-day-hackathon/2H9A1324.JPG"
+    ],
+  },
+  {
+    id: "6",
+    title: "Builder Space IIIT Delhi",
+    slug: "builder-space-iiit-delhi",
+    description: "Attended Builder Space IRL meetup at IIIT Delhi, connecting with fellow developers, entrepreneurs, and tech enthusiasts in an innovative collaborative environment.",
+    year: "2024",
+    location: "IIIT Delhi",
+    category: "Meetup",
+    focus: "Developer Meetup",
+    focusIcon: "users",
+    coverImage: "/images/builder-space-iiit-delhi/IMG_20250622_163628253.jpg",
+    images: [
+      "/images/builder-space-iiit-delhi/builder-space-cover.jpg",
+      "/images/builder-space-iiit-delhi/IMG_20250622_123549284.jpg",
+      "/images/builder-space-iiit-delhi/IMG_20250622_134053617~2.jpg",
+      "/images/builder-space-iiit-delhi/IMG_20250622_163628253.jpg"
+    ],
+  },
+  {
+    id: "7",
+    title: "Hackbhoomi - Smart India Hackathon",
+    slug: "hackbhoomi-smart-india",
+    description: "Participated in Hackbhoomi: The Internal Smart India Hackathon, developing innovative solutions for government challenges and contributing to Digital India initiatives.",
+    year: "2024",
+    location: "India",
+    category: "Hackathon",
+    focus: "Smart India Challenge",
+    focusIcon: "flag",
+    coverImage: "/images/hackbhoomi-smart-india/IMG_20250913_120630357.jpg",
+    images: [
+      "/images/hackbhoomi-smart-india/DSC_9095.JPG",
+      "/images/hackbhoomi-smart-india/DSC_9124.JPG",
+      "/images/hackbhoomi-smart-india/DSC_9131.JPG",
+      "/images/hackbhoomi-smart-india/IMG_20250913_120630357.jpg"
+    ],
   },
 ];

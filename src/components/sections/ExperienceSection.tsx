@@ -1,52 +1,56 @@
 import { experiences } from "@/data/portfolio";
 import { Briefcase, Calendar } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { AnimatedHeading } from "@/components/ui/AnimatedHeading";
-import { TypingAnimation } from "@/components/ui/TypingAnimation";
+import { Badge } from "@/components/ui/badge";
+import { SectionHeader } from "@/components/ui/SectionHeader";
+import { RevealContent } from "@/components/ui/RevealContent";
+import { TracingBeam } from "@/components/ui/TracingBeam";
 
 export default function ExperienceSection() {
-
   return (
-    <div id="experience" className="max-w-4xl mx-auto px-6 pt-32 relative z-10 scroll-mt-20">
-      <div className="space-y-4 mb-16 text-center">
-        <AnimatedHeading as="h1" className="text-5xl md:text-6xl font-bold text-white tracking-tight">
-          <TypingAnimation text="My Experience" delay={0.1} highlight="Experience" />
-        </AnimatedHeading>
-        <p className="text-xl text-gray-400">
-          My professional journey and roles.
-        </p>
-      </div>
+    <section id="experience" className="max-w-6xl mx-auto px-4 sm:px-6 py-20 lg:py-24 relative z-10 scroll-mt-20">
+      <SectionHeader
+        eyebrow="Career"
+        title="My Experience"
+        highlight="Experience"
+        description="My professional journey, engineering roles, and startup building."
+        as="h1"
+      />
 
       {experiences.length === 0 ? (
-        <div className="text-center py-20 glass-card rounded-3xl">
-          <AnimatedHeading as="h2" className="text-2xl text-gray-400">No experience added yet.</AnimatedHeading>
+        <div className="text-center py-16 surface-card">
+          <p className="text-lg text-zinc-400">No experience added yet.</p>
         </div>
       ) : (
-        <div className="space-y-8 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-white/20 before:to-transparent">
+        <TracingBeam>
+          <RevealContent className="space-y-6 relative before:md:hidden before:absolute before:inset-0 before:ml-5 before:-translate-x-px before:h-full before:w-px before:bg-zinc-800">
           {experiences.map((exp) => (
-            <div key={exp.id} className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
-              <div className="flex items-center justify-center w-10 h-10 rounded-full border border-white/20 bg-[#0a0f1c] text-neon-blue group-[.is-active]:text-neon-blue shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
-                <Briefcase className="w-5 h-5" />
+            <div key={exp.id} className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+              <div className="flex items-center justify-center w-10 h-10 rounded-full border border-zinc-800 bg-zinc-950 text-amber-500 shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
+                <Briefcase className="w-4 h-4" />
               </div>
-              <Card className="w-[calc(100%-4rem)] md:w-[calc(50%-3rem)] bg-white/5 border-white/10 hover:border-neon-blue/50 transition-colors">
-                <CardHeader>
-                  <div className="flex items-center gap-2 text-neon-blue text-sm mb-2 font-medium">
-                    <Calendar className="w-4 h-4" />
-                    <span>{exp.startDate} - {exp.current ? "Present" : exp.endDate}</span>
+              <Card className="w-[calc(100%-3.5rem)] md:w-[calc(50%-2.5rem)] bg-zinc-900/60 border-zinc-800 hover:border-zinc-700 transition-colors">
+                <CardHeader className="pb-2">
+                  <div className="flex items-center justify-between gap-2 mb-1">
+                    <Badge variant="outline" className="border-amber-500/30 bg-amber-500/10 text-amber-400 font-mono text-xs">
+                      <Calendar className="w-3 h-3 mr-1.5" />
+                      {exp.startDate} – {exp.current ? "Present" : exp.endDate}
+                    </Badge>
                   </div>
-                  <CardTitle className="text-white text-xl">{exp.role}</CardTitle>
-                  <p className="text-gray-400 font-medium">{exp.company}</p>
+                  <CardTitle className="text-zinc-50 text-lg font-semibold">{exp.role}</CardTitle>
+                  <p className="text-zinc-400 text-sm font-medium">{exp.company}</p>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-gray-300 leading-relaxed text-sm">
+                  <p className="text-zinc-400 leading-relaxed text-sm">
                     {exp.description}
                   </p>
                 </CardContent>
               </Card>
             </div>
           ))}
-        </div>
+          </RevealContent>
+        </TracingBeam>
       )}
-    </div>
+    </section>
   );
 }

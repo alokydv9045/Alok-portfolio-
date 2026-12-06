@@ -2,9 +2,14 @@ import { projects } from "@/data/portfolio";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ExternalLink, GitBranch, CheckCircle2 } from "lucide-react";
-import { AnimatedHeading } from "@/components/ui/AnimatedHeading";
+import { ArrowLeft, ExternalLink, GitBranch, CheckCircle2, ArrowUpRight } from "lucide-react";
+import { BlurText } from "@/components/ui/BlurText";
+import { ArchitecturalGridBg } from "@/components/ui/ArchitecturalGridBg";
+import { SpotlightCard } from "@/components/ui/SpotlightCard";
+import { ScrollProgressBar } from "@/components/ui/ScrollProgressBar";
 import { Badge } from "@/components/ui/badge";
+import { buttonVariants } from "@/components/ui/button";
+import { Separator } from "@/components/ui/separator";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import type { Metadata } from "next";
@@ -112,7 +117,9 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
   };
 
   return (
-    <div className="bg-[#0A101E] min-h-screen text-white selection:bg-neon-blue/30 selection:text-white">
+    <div className="bg-zinc-950 min-h-screen text-zinc-50 selection:bg-amber-500/20 selection:text-amber-200 relative overflow-hidden">
+      <ScrollProgressBar />
+      <ArchitecturalGridBg />
       <Script
         id={`schema-project-${project.id}`}
         type="application/ld+json"
@@ -124,21 +131,34 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
       <Navbar />
-      <main className="pt-32 pb-20 px-6 relative z-10">
-        <div className="max-w-5xl mx-auto space-y-12">
+      <main className="pt-14 pb-32 px-4 sm:px-6 relative z-10">
+        <div className="max-w-5xl mx-auto space-y-10">
 
           {/* Back Button */}
-          <Link href="/#projects" className="inline-flex items-center text-gray-400 hover:text-neon-blue transition-colors group">
-            <ArrowLeft className="w-5 h-5 mr-2 group-hover:-translate-x-1 transition-transform" />
+          <Link
+            href="/#projects"
+            className={buttonVariants({
+              variant: "ghost",
+              size: "sm",
+              className: "text-zinc-400 hover:text-amber-500 px-0 group",
+            })}
+          >
+            <ArrowLeft className="w-4 h-4 mr-2 group-hover:-translate-x-1 transition-transform" />
             Back to Projects
           </Link>
-          
+
           {/* Header */}
-          <div className="space-y-6">
-            <AnimatedHeading as="h1" className="text-5xl md:text-6xl font-bold tracking-tight text-white">{project.title}</AnimatedHeading>
-            <div className="flex flex-wrap gap-3">
-              {project.techStack.map(tech => (
-                <Badge key={tech} variant="secondary" className="bg-neon-blue/10 text-neon-blue text-sm px-4 py-1 hover:bg-neon-blue/20 transition-colors">
+          <div className="space-y-4">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-zinc-50">
+              <BlurText text={project.title} />
+            </h1>
+            <div className="flex flex-wrap gap-2">
+              {project.techStack.map((tech) => (
+                <Badge
+                  key={tech}
+                  variant="secondary"
+                  className="bg-zinc-900 border border-zinc-800 text-amber-400 text-xs sm:text-sm px-3 py-1 font-normal"
+                >
                   {tech}
                 </Badge>
               ))}
@@ -147,93 +167,117 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
 
           {/* Hero Image */}
           {project.imageUrl && (
-            <div className="relative w-full h-[300px] md:h-[500px] rounded-3xl overflow-hidden glass-card border border-white/10 group">
-              <Image 
-                src={project.imageUrl} 
-                alt={`${project.title} - Built by Alok Yadav`}
-                fill
-                className="object-cover group-hover:scale-105 transition-transform duration-700"
-                priority
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0a0f1c] via-transparent to-transparent opacity-80" />
-            </div>
+            <SpotlightCard className="p-0 overflow-hidden">
+              <div className="relative w-full h-[280px] sm:h-[420px] md:h-[480px] overflow-hidden bg-zinc-950 group">
+                <Image
+                  src={project.imageUrl}
+                  alt={`${project.title} - Built by Alok Yadav`}
+                  fill
+                  className="object-cover group-hover:scale-[1.02] transition-transform duration-700"
+                  priority
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/70 via-transparent to-transparent" />
+              </div>
+            </SpotlightCard>
           )}
 
           {/* Content Grid */}
-          <div className="grid lg:grid-cols-3 gap-12 pt-8">
+          <div className="grid lg:grid-cols-3 gap-8 pt-2">
             {/* Left Column - Details */}
             <div className="lg:col-span-2 space-y-8">
-              <div className="glass-card p-8 md:p-10 rounded-3xl border border-white/10 space-y-6">
-                <AnimatedHeading as="h2" className="text-3xl font-bold text-white flex items-center gap-3">
-                  <span className="w-8 h-1 bg-neon-blue rounded-full"></span>
+              <SpotlightCard className="p-6 sm:p-8 space-y-4 h-auto">
+                <h2 className="text-2xl font-bold text-zinc-50 flex items-center gap-3">
+                  <span className="w-6 h-1 bg-amber-500 rounded-full" />
                   Overview
-                </AnimatedHeading>
-                <div className="text-gray-300 leading-relaxed text-lg space-y-6">
+                </h2>
+                <Separator className="bg-zinc-800/80" />
+                <div className="text-zinc-300 leading-relaxed text-base sm:text-lg space-y-4">
                   {projectData.detailedOverview ? (
                     <div className="whitespace-pre-line">{projectData.detailedOverview}</div>
                   ) : (
                     <>
                       <p>{project.description}</p>
                       <p>
-                        This project was built with a strong focus on scalability, clean architecture, and modern UI/UX principles. It leverages {project.techStack.slice(0, 3).join(', ')} and other cutting-edge technologies to deliver a robust solution. The system is designed to be highly responsive, accessible, and performant across all devices, ensuring an optimal user experience.
+                        This project was built with a strong focus on scalability, clean architecture, and modern UI/UX principles. It leverages {project.techStack.slice(0, 3).join(", ")} and other cutting-edge technologies to deliver a robust solution. The system is designed to be highly responsive, accessible, and performant across all devices, ensuring an optimal user experience.
                       </p>
                     </>
                   )}
                 </div>
-              </div>
+              </SpotlightCard>
 
-              <div className="glass-card p-8 md:p-10 rounded-3xl border border-white/10 space-y-6">
-                <AnimatedHeading as="h2" className="text-3xl font-bold text-white flex items-center gap-3">
-                  <span className="w-8 h-1 bg-neon-orange rounded-full"></span>
+              <SpotlightCard className="p-6 sm:p-8 space-y-4 h-auto">
+                <h2 className="text-2xl font-bold text-zinc-50 flex items-center gap-3">
+                  <span className="w-6 h-1 bg-amber-500 rounded-full" />
                   Key Features
-                </AnimatedHeading>
-                <ul className="space-y-4 text-gray-300 text-lg">
+                </h2>
+                <Separator className="bg-zinc-800/80" />
+                <ul className="space-y-3.5 text-zinc-300 text-base">
                   {(projectData.keyFeatures && projectData.keyFeatures.length > 0
                     ? projectData.keyFeatures
                     : [
-                        "Responsive and modern glassmorphic UI design",
+                        "Responsive and modern UI design",
                         "Optimized performance with Server-Side Rendering",
                         "Secure and scalable database architecture",
-                        "Seamless cross-platform functionality"
+                        "Seamless cross-platform functionality",
                       ]
                   ).map((feature: string, i: number) => (
-                    <li key={i} className="flex items-start gap-4">
-                      <CheckCircle2 className="w-6 h-6 text-green-400 shrink-0 mt-0.5" />
+                    <li key={i} className="flex items-start gap-3">
+                      <CheckCircle2 className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" />
                       <span>{feature}</span>
                     </li>
                   ))}
                 </ul>
-              </div>
+              </SpotlightCard>
             </div>
 
             {/* Right Column - Links & Meta */}
-            <div className="space-y-8">
-              <div className="glass-card p-8 rounded-3xl border border-white/10 space-y-6 sticky top-32">
-                <h3 className="text-xl font-bold text-white">Project Links</h3>
-                <div className="space-y-4">
+            <div className="space-y-6">
+              <SpotlightCard className="p-6 sm:p-7 space-y-5 sticky top-24">
+                <h3 className="text-lg font-semibold text-zinc-50">Project Links</h3>
+                <Separator className="bg-zinc-800/80" />
+                <div className="space-y-3">
                   {project.liveLink ? (
-                    <a href={project.liveLink} target="_blank" rel="noreferrer" className="flex items-center justify-between w-full p-4 bg-neon-blue/10 hover:bg-neon-blue/20 text-neon-blue rounded-xl transition-all font-medium border border-neon-blue/20 group">
-                      <span className="flex items-center gap-3"><ExternalLink className="w-5 h-5" /> Live Demo</span>
-                      <ArrowLeft className="w-4 h-4 rotate-135 group-hover:rotate-45 transition-transform" />
+                    <a
+                      href={project.liveLink}
+                      target="_blank"
+                      rel="noreferrer"
+                      className={buttonVariants({
+                        className: "w-full justify-between bg-amber-500 text-zinc-950 hover:bg-amber-400 font-semibold h-11 px-4 rounded-xl",
+                      })}
+                    >
+                      <span className="flex items-center gap-2.5">
+                        <ExternalLink className="w-4 h-4" /> Live Demo
+                      </span>
+                      <ArrowUpRight className="w-4 h-4" />
                     </a>
                   ) : (
-                    <div className="p-4 bg-white/5 text-gray-500 rounded-xl cursor-not-allowed flex items-center gap-3 border border-white/5">
-                      <ExternalLink className="w-5 h-5 opacity-50" /> Live Demo (Private)
+                    <div className="p-3.5 bg-zinc-950/60 text-zinc-500 rounded-xl cursor-not-allowed flex items-center gap-3 border border-zinc-800/80 text-sm">
+                      <ExternalLink className="w-4 h-4 opacity-50" /> Live Demo (Private)
                     </div>
                   )}
-                  
+
                   {project.githubLink ? (
-                    <a href={project.githubLink} target="_blank" rel="noreferrer" className="flex items-center justify-between w-full p-4 bg-white/5 hover:bg-white/10 text-white rounded-xl transition-all font-medium border border-white/10 group">
-                      <span className="flex items-center gap-3"><GitBranch className="w-5 h-5" /> Source Code</span>
-                      <ArrowLeft className="w-4 h-4 rotate-135 group-hover:rotate-45 transition-transform" />
+                    <a
+                      href={project.githubLink}
+                      target="_blank"
+                      rel="noreferrer"
+                      className={buttonVariants({
+                        variant: "outline",
+                        className: "w-full justify-between border-zinc-800 bg-zinc-950/60 text-zinc-100 hover:border-amber-500/50 hover:text-amber-400 h-11 px-4 rounded-xl",
+                      })}
+                    >
+                      <span className="flex items-center gap-2.5">
+                        <GitBranch className="w-4 h-4" /> Source Code
+                      </span>
+                      <ArrowUpRight className="w-4 h-4" />
                     </a>
                   ) : (
-                    <div className="p-4 bg-white/5 text-gray-500 rounded-xl cursor-not-allowed flex items-center gap-3 border border-white/5">
-                      <GitBranch className="w-5 h-5 opacity-50" /> Source Code (Private)
+                    <div className="p-3.5 bg-zinc-950/60 text-zinc-500 rounded-xl cursor-not-allowed flex items-center gap-3 border border-zinc-800/80 text-sm">
+                      <GitBranch className="w-4 h-4 opacity-50" /> Source Code (Private)
                     </div>
                   )}
                 </div>
-              </div>
+              </SpotlightCard>
             </div>
           </div>
         </div>

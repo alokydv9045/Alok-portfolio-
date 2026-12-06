@@ -8,8 +8,11 @@ import SkillsSection from "@/components/sections/SkillsSection";
 import ExperienceSection from "@/components/sections/ExperienceSection";
 import EducationSection from "@/components/sections/EducationSection";
 import AchievementsSection from "@/components/sections/AchievementsSection";
+import EventsSection from "@/components/sections/EventsSection";
 import ContactSection from "@/components/sections/ContactSection";
 import CtaSection from "@/components/sections/CtaSection";
+import { ScrollProgressBar } from "@/components/ui/ScrollProgressBar";
+import { SideScrollNav } from "@/components/ui/SideScrollNav";
 
 export default function Page() {
 
@@ -20,6 +23,8 @@ export default function Page() {
 
   return (
     <>
+      <ScrollProgressBar />
+      <SideScrollNav />
       <Navbar />
       <div className="relative">
         <HomeClient data={data} />
@@ -30,6 +35,7 @@ export default function Page() {
         <EducationSection />
         <SkillsSection />
         <ProjectsSection />
+        <EventsSection />
         <AchievementsSection />
         <ContactSection />
         <CtaSection />

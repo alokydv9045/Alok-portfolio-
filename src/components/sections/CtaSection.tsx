@@ -1,25 +1,52 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
-import { AnimatedHeading } from "@/components/ui/AnimatedHeading";
-import { TypingAnimation } from "@/components/ui/TypingAnimation";
+import { buttonVariants } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Magnet } from "@/components/ui/Magnet";
+import TrueFocus from "@/components/ui/TrueFocus";
 
 export default function CtaSection() {
   return (
-    <div className="max-w-7xl mx-auto px-6 py-32 relative z-10">
-      <div className="glass-card rounded-3xl p-1 md:p-1 overflow-hidden relative group cursor-pointer border-neon-blue/30 hover:border-neon-blue/50 transition-colors">
-         <div className="absolute inset-0 bg-gradient-to-r from-neon-blue/10 to-neon-blue/10 group-hover:opacity-100 opacity-50 transition-opacity" />
-         <div className="bg-[#0a0f1c] rounded-[22px] p-8 md:p-12 relative flex flex-col md:flex-row items-center justify-between gap-8 z-10">
-            <div className="space-y-4 max-w-xl">
-              <AnimatedHeading as="h2" className="text-3xl md:text-4xl font-bold text-white">
-                <TypingAnimation text="Let's Build Something Amazing Together" delay={0.3} highlight="Let's" />
-              </AnimatedHeading>
-              <p className="text-gray-400">Turning Ideas Into Scalable Products.</p>
-            </div>
-            <Link href="#contact" className="bg-gradient-to-r from-neon-blue to-neon-blue text-white px-8 py-4 rounded-full font-bold flex items-center gap-2 hover:shadow-[0_0_30px_rgba(0,210,255,0.5)] transition-all shrink-0">
-              Let&apos;s Connect <ArrowRight className="w-5 h-5" />
+    <section className="max-w-6xl mx-auto px-4 sm:px-6 py-20 lg:py-24 relative z-10">
+      <Card className="bg-zinc-900/80 border-zinc-800 overflow-hidden">
+        <CardContent className="p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-8">
+          <div className="space-y-4 max-w-2xl text-center md:text-left">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-zinc-50 tracking-tight">
+              <TrueFocus
+                sentence="Let's Build Something Amazing Together"
+                manualMode={false}
+                focusStyle="brackets"
+                easing="smooth"
+                order="sequential"
+                blurAmount={3}
+                focusScale={1.04}
+                unfocusedOpacity={0.75}
+                borderColor="#f59e0b"
+                glowColor="rgba(245, 158, 11, 0.35)"
+                cornerSize={14}
+                borderWidth={2}
+                animationDuration={0.5}
+                pauseBetweenAnimations={1}
+                className="justify-center md:justify-start"
+              />
+            </h2>
+            <p className="text-zinc-400 text-base">
+              Turning ideas into scalable, production-ready products.
+            </p>
+          </div>
+          <Magnet>
+            <Link
+              href="#contact"
+              className={buttonVariants({
+                size: "lg",
+                className: "bg-amber-500 text-zinc-950 hover:bg-amber-400 font-semibold rounded-full px-8 shrink-0",
+              })}
+            >
+              Let&apos;s Connect <ArrowRight className="w-4 h-4 ml-2" />
             </Link>
-         </div>
-      </div>
-    </div>
+          </Magnet>
+        </CardContent>
+      </Card>
+    </section>
   );
 }

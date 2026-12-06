@@ -1,11 +1,8 @@
 import { techSkills } from "@/data/portfolio";
-import { Badge } from "@/components/ui/badge";
 import SkillsGrid from "./SkillsGrid";
-import { AnimatedHeading } from "@/components/ui/AnimatedHeading";
-import { TypingAnimation } from "@/components/ui/TypingAnimation";
+import { SectionHeader } from "@/components/ui/SectionHeader";
 
 export default async function SkillsSection() {
-
   const groupedSkills = techSkills.reduce((acc, skill) => {
     const category = skill.category || "Other";
     if (!acc[category]) {
@@ -16,23 +13,22 @@ export default async function SkillsSection() {
   }, {} as Record<string, typeof techSkills>);
 
   return (
-    <div id="skills" className="max-w-6xl mx-auto px-6 pt-32 relative z-10 scroll-mt-20">
-      <div className="space-y-4 mb-16 text-center">
-        <AnimatedHeading as="h1" className="text-5xl md:text-6xl font-bold text-white tracking-tight">
-          <TypingAnimation text="Technical Skills" delay={0.1} highlight="Skills" />
-        </AnimatedHeading>
-        <p className="text-xl text-gray-400">
-          Technologies and tools I work with.
-        </p>
-      </div>
+    <section id="skills" className="max-w-6xl mx-auto px-4 sm:px-6 py-20 lg:py-24 relative z-10 scroll-mt-20">
+      <SectionHeader
+        eyebrow="Capabilities"
+        title="Technical Skills"
+        highlight="Skills"
+        description="Technologies, frameworks, and tools I use to build production software."
+        as="h1"
+      />
 
       {techSkills.length === 0 ? (
-        <div className="text-center py-20 glass-card rounded-3xl">
-          <AnimatedHeading as="h2" className="text-2xl text-gray-400">No skills added yet.</AnimatedHeading>
+        <div className="text-center py-16 surface-card">
+          <p className="text-lg text-zinc-400">No skills added yet.</p>
         </div>
       ) : (
         <SkillsGrid groupedSkills={groupedSkills} />
       )}
-    </div>
+    </section>
   );
 }
