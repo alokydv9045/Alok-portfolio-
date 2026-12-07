@@ -46,6 +46,7 @@ export interface Experience {
   endDate?: string | null;
   description: string;
   current: boolean;
+  type?: string;
 }
 
 export interface Achievement {
@@ -159,9 +160,9 @@ export const techSkills: TechSkill[] = [
 export const projects: Project[] = [
   {
     id: "1",
-    title: "SIVI AI",
+    title: "Zunu AI",
     description: "AI-Powered Voice & Automation Assistant exploring a conversational interface where users communicate intent using natural language.",
-    detailedOverview: "SIVI AI is an AI-powered assistant focused on creating a more natural and intelligent way for users to interact with computers and digital applications. The system follows an intelligent interaction loop: Speak → Understand → Reason → Execute → Respond. It explores the future of human-computer interaction where software becomes more proactive, conversational and capable of executing tasks based on user intent.",
+    detailedOverview: "Zunu AI is an AI-powered assistant focused on creating a more natural and intelligent way for users to interact with computers and digital applications. The system follows an intelligent interaction loop: Speak → Understand → Reason → Execute → Respond. It explores the future of human-computer interaction where software becomes more proactive, conversational and capable of executing tasks based on user intent.",
     keyFeatures: [
       "Voice Interaction & Speech Recognition",
       "Natural Language Understanding",
@@ -170,7 +171,7 @@ export const projects: Project[] = [
       "Conversational Interface",
       "Extensible Architecture"
     ],
-    imageUrl: "/sivi.jpeg",
+    imageUrl: "/zunu.jpeg",
     techStack: ["React.js", "Next.js", "Node.js", "LLM APIs", "Speech Recognition"],
     liveLink: null,
     githubLink: null,
@@ -294,9 +295,9 @@ export const projects: Project[] = [
 export const experiences: Experience[] = [
   {
     id: "1",
-    role: "Full Stack developer",
-    company: "TravelDekho Services Private Limited",
-    startDate: "July 2026",
+    role: "Full Stack Developer",
+    company: "Nodex Systems Pvt Ltd.",
+    startDate: "1 Feb 2026",
     endDate: "Present",
     description: "Working as a Full Stack Developer.",
     current: true,
@@ -308,15 +309,6 @@ export const experiences: Experience[] = [
     startDate: "September 2025",
     endDate: "July 2026",
     description: "Technical Associate role.",
-    current: false,
-  },
-  {
-    id: "3",
-    role: "Full-stack Developer",
-    company: "Arctic Innovage Private Limited",
-    startDate: "January 2025",
-    endDate: "February 2026",
-    description: "Full-stack development responsibilities.",
     current: false,
   },
   {
@@ -336,6 +328,7 @@ export const experiences: Experience[] = [
     endDate: "March 2025",
     description: "Full-stack development.",
     current: false,
+    type: "Internship",
   },
 
 ];
@@ -515,12 +508,12 @@ export const events: EventItem[] = [
     category: "AI & ML",
     focus: "AI & ML Focus",
     focusIcon: "brain",
-    coverImage: "/images/ai-day-lucknow/IMG-20241021-WA0012.jpg",
+    coverImage: "/AI Day Lucknow/2H9A1642.jpg",
     images: [
-      "/images/ai-day-lucknow/ai-day-cover.jpg",
-      "/images/ai-day-lucknow/20241019_134642.jpg",
-      "/images/ai-day-lucknow/IMG-20241020-WA0008.jpg",
-      "/images/ai-day-lucknow/IMG-20241021-WA0012.jpg"
+      "/AI Day Lucknow/2H9A1642.jpg",
+      "/AI Day Lucknow/IMG-20241020-WA0022.jpg",
+      "/AI Day Lucknow/IMG20241020113951.jpg",
+      "/AI Day Lucknow/Snapchat-521715037.jpg"
     ],
   },
   {
@@ -528,17 +521,20 @@ export const events: EventItem[] = [
     title: "Smart Cities India Expo",
     slug: "smart-cities-expo",
     description: "Attended The 10th Smart Cities India Expo, exploring innovative urban technology solutions, IoT implementations, and sustainable city development initiatives.",
-    year: "2024",
+    year: "2025",
     location: "New Delhi, India",
     category: "Urban Tech",
     focus: "Smart Cities Tech",
     focusIcon: "city",
-    coverImage: "/images/smart-cities-expo/IMG_2181.jpg",
+    coverImage: "/Smart Cities India Expo/IMG_2181.jpg",
     images: [
-      "/images/smart-cities-expo/smart-cities-cover.jpg",
-      "/images/smart-cities-expo/IMG_2122.jpg",
-      "/images/smart-cities-expo/IMG_2140.jpg",
-      "/images/smart-cities-expo/IMG_2181.jpg"
+      "/Smart Cities India Expo/IMG_2181.jpg",
+      "/Smart Cities India Expo/IMG_2182.jpg",
+      "/Smart Cities India Expo/IMG_2195.jpg",
+      "/Smart Cities India Expo/IMG_20250327_104521_216.webp",
+      "/Smart Cities India Expo/SAVE_20250321_022333.jpg",
+      "/Smart Cities India Expo/SAVE_20250321_022432.jpg",
+      "/Smart Cities India Expo/SAVE_20250321_022736.jpg"
     ],
   },
   {
@@ -546,17 +542,19 @@ export const events: EventItem[] = [
     title: "Inverthon Coding Challenge",
     slug: "inverthon-coding-challenge",
     description: "Participated in The Inverthon Coding Challenge, an intensive programming competition testing algorithmic skills, problem-solving abilities, and innovative coding solutions.",
-    year: "2024",
+    year: "2025",
     location: "Invertis University",
     category: "Hackathon",
     focus: "Coding Competition",
     focusIcon: "code",
-    coverImage: "/images/inverthon-coding-challenge/IMG20250425090547.jpg",
+    coverImage: "/Inverthon Coding Challenge/1745577057393.jpg",
     images: [
-      "/images/inverthon-coding-challenge/inverthon-cover.jpg",
-      "/images/inverthon-coding-challenge/IMG-20250425-WA0040.jpg",
-      "/images/inverthon-coding-challenge/IMG20250425090547.jpg",
-      "/images/inverthon-coding-challenge/IMG_20250411_095405512.jpg"
+      "/Inverthon Coding Challenge/1745577057393.jpg",
+      "/Inverthon Coding Challenge/IMG20250425151016.jpg",
+      "/Inverthon Coding Challenge/IMG20250425151017.jpg",
+      "/Inverthon Coding Challenge/IMG_20250425_151048880.jpg",
+      "/Inverthon Coding Challenge/IMG_20250425_151217732.jpg",
+      "/Inverthon Coding Challenge/Snapchat-1297816561.jpg"
     ],
   },
   {
@@ -564,16 +562,15 @@ export const events: EventItem[] = [
     title: "GfG Data Analytics Workshop",
     slug: "gfg-data-analytics-workshop",
     description: "Attended Geeks for Geeks Data Analytics workshop in Noida, focusing on data science fundamentals, statistical analysis, and practical data visualization techniques.",
-    year: "2024",
+    year: "2025",
     location: "Noida, India",
     category: "Workshop",
     focus: "Data Analytics",
     focusIcon: "chart",
-    coverImage: "/images/gfg-data-analytics-workshop/IMG_20250625_171643_979.webp",
+    coverImage: "/GfG Data Analytics Workshop/IMG_20250613_172321260~2.jpg",
     images: [
-      "/images/gfg-data-analytics-workshop/gfg-analytics-cover.jpg",
-      "/images/gfg-data-analytics-workshop/IMG_20250613_172321260~2.jpg",
-      "/images/gfg-data-analytics-workshop/IMG_20250625_171643_979.webp"
+      "/GfG Data Analytics Workshop/IMG_20250613_172321260~2.jpg",
+      "/GfG Data Analytics Workshop/IMG-20250805-WA0032 (1).jpg"
     ],
   },
   {
@@ -581,17 +578,22 @@ export const events: EventItem[] = [
     title: "DAV Day Hackathon",
     slug: "dav-day-hackathon",
     description: "Participated in DAV Day Hackathon, a 24-hour intensive coding event focused on developing innovative solutions for social and educational challenges.",
-    year: "2024",
+    year: "2025",
     location: "Masters' Union, Gurugram",
     category: "Hackathon",
     focus: "12-Hour Challenge",
     focusIcon: "trophy",
-    coverImage: "/images/dav-day-hackathon/2H9A1229.JPG",
+    coverImage: "/DAV Day Hackathon/2H9A1230.jpg",
     images: [
-      "/images/dav-day-hackathon/dav-hackathon-cover.jpg",
-      "/images/dav-day-hackathon/2H9A1101.JPG",
-      "/images/dav-day-hackathon/2H9A1229.JPG",
-      "/images/dav-day-hackathon/2H9A1324.JPG"
+      "/DAV Day Hackathon/2H9A1230.jpg",
+      "/DAV Day Hackathon/2H9A1263.jpg",
+      "/DAV Day Hackathon/2H9A1444.jpg",
+      "/DAV Day Hackathon/2H9A1492.jpg",
+      "/DAV Day Hackathon/1750527067601.jpg",
+      "/DAV Day Hackathon/IMG_20250621_180302723.jpg",
+      "/DAV Day Hackathon/IMG_20250621_180708719.jpg",
+      "/DAV Day Hackathon/IMG_20250805_135654_639.webp",
+      "/DAV Day Hackathon/K2K04500.jpg"
     ],
   },
   {
@@ -599,17 +601,20 @@ export const events: EventItem[] = [
     title: "Builder Space IIIT Delhi",
     slug: "builder-space-iiit-delhi",
     description: "Attended Builder Space IRL meetup at IIIT Delhi, connecting with fellow developers, entrepreneurs, and tech enthusiasts in an innovative collaborative environment.",
-    year: "2024",
+    year: "2025",
     location: "IIIT Delhi",
     category: "Meetup",
     focus: "Developer Meetup",
     focusIcon: "users",
-    coverImage: "/images/builder-space-iiit-delhi/IMG_20250622_163628253.jpg",
+    coverImage: "/Developer Meetup Meetup 4 Builder Space IIIT Delhi/IMG_20250622_123538781.jpg",
     images: [
-      "/images/builder-space-iiit-delhi/builder-space-cover.jpg",
-      "/images/builder-space-iiit-delhi/IMG_20250622_123549284.jpg",
-      "/images/builder-space-iiit-delhi/IMG_20250622_134053617~2.jpg",
-      "/images/builder-space-iiit-delhi/IMG_20250622_163628253.jpg"
+      "/Developer Meetup Meetup 4 Builder Space IIIT Delhi/IMG_20250622_123538781.jpg",
+      "/Developer Meetup Meetup 4 Builder Space IIIT Delhi/IMG_20250622_123549284.jpg",
+      "/Developer Meetup Meetup 4 Builder Space IIIT Delhi/IMG_20250622_134220166~2.jpg",
+      "/Developer Meetup Meetup 4 Builder Space IIIT Delhi/IMG_20250622_134306946.jpg",
+      "/Developer Meetup Meetup 4 Builder Space IIIT Delhi/IMG_20250622_163630363.jpg",
+      "/Developer Meetup Meetup 4 Builder Space IIIT Delhi/Snapchat-309541875.jpg",
+      "/Developer Meetup Meetup 4 Builder Space IIIT Delhi/Snapchat-934776661.jpg"
     ],
   },
   {
@@ -617,17 +622,57 @@ export const events: EventItem[] = [
     title: "Hackbhoomi - Smart India Hackathon",
     slug: "hackbhoomi-smart-india",
     description: "Participated in Hackbhoomi: The Internal Smart India Hackathon, developing innovative solutions for government challenges and contributing to Digital India initiatives.",
-    year: "2024",
+    year: "2025",
     location: "India",
     category: "Hackathon",
     focus: "Smart India Challenge",
     focusIcon: "flag",
-    coverImage: "/images/hackbhoomi-smart-india/IMG_20250913_120630357.jpg",
+    coverImage: "/Hackbhoomi - Smart India/IMG_20250913_121524705.jpg",
     images: [
-      "/images/hackbhoomi-smart-india/DSC_9095.JPG",
-      "/images/hackbhoomi-smart-india/DSC_9124.JPG",
-      "/images/hackbhoomi-smart-india/DSC_9131.JPG",
-      "/images/hackbhoomi-smart-india/IMG_20250913_120630357.jpg"
+      "/Hackbhoomi - Smart India/IMG_20250913_121524705.jpg"
+    ],
+  },
+  {
+    id: "8",
+    title: "Edusphere Tech & Innovation",
+    slug: "edusphere",
+    description: "Participated in Edusphere, showcasing educational technology innovations, collaborative student projects, and startup-focused digital solutions.",
+    year: "2026",
+    location: "India",
+    category: "Conference",
+    focus: "EdTech & Innovation",
+    focusIcon: "brain",
+    coverImage: "/Edusphere/DSC_2249.JPG",
+    images: [
+      "/Edusphere/DSC_2249.JPG",
+      "/Edusphere/DSC_2458.JPG",
+      "/Edusphere/DSC_2106 - Copy - Copy.JPG",
+      "/Edusphere/DSC_2154 - Copy - Copy.JPG",
+      "/Edusphere/DSC_2182 - Copy.JPG",
+      "/Edusphere/DSC_2205 - Copy.JPG",
+      "/Edusphere/DSC_2206 - Copy.JPG",
+      "/Edusphere/DSC_2213 - Copy.JPG",
+      "/Edusphere/DSC_2246 - Copy.JPG",
+      "/Edusphere/IMG-20260127-WA0005.jpg",
+      "/Edusphere/IMG-20260127-WA0010.jpg"
+    ],
+  },
+  {
+    id: "9",
+    title: "UPrise Startup & Tech Summit",
+    slug: "uprise",
+    description: "Engaged at UPrise Startup & Tech Summit, connecting with founders, innovators, and ecosystem builders driving regional entrepreneurship.",
+    year: "2025",
+    location: "Uttar Pradesh, India",
+    category: "Summit",
+    focus: "Startup Ecosystem",
+    focusIcon: "trophy",
+    coverImage: "/UPrise/IMG_1989.jpg",
+    images: [
+      "/UPrise/IMG_1989.jpg",
+      "/UPrise/IMG_1990.jpg",
+      "/UPrise/img 2.jpeg",
+      "/UPrise/img3.jpeg"
     ],
   },
 ];

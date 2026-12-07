@@ -31,11 +31,16 @@ export default function ExperienceSection() {
               </div>
               <Card className="w-[calc(100%-3.5rem)] md:w-[calc(50%-2.5rem)] bg-zinc-900/60 border-zinc-800 hover:border-zinc-700 transition-colors">
                 <CardHeader className="pb-2">
-                  <div className="flex items-center justify-between gap-2 mb-1">
+                  <div className="flex items-center justify-between gap-2 flex-wrap mb-1">
                     <Badge variant="outline" className="border-amber-500/30 bg-amber-500/10 text-amber-400 font-mono text-xs">
                       <Calendar className="w-3 h-3 mr-1.5" />
                       {exp.startDate} – {exp.current ? "Present" : exp.endDate}
                     </Badge>
+                    {exp.type && (
+                      <Badge variant="secondary" className="bg-zinc-800 text-zinc-200 border border-zinc-700 text-xs">
+                        {exp.type}
+                      </Badge>
+                    )}
                   </div>
                   <CardTitle className="text-zinc-50 text-lg font-semibold">{exp.role}</CardTitle>
                   <p className="text-zinc-400 text-sm font-medium">{exp.company}</p>

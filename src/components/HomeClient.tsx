@@ -115,20 +115,20 @@ export default function HomeClient({ data }: { data: { profile: ProfileInfo; sta
         </div>
 
         {/* Stats Strip */}
-        <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div className="mt-14 sm:mt-16 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
           {stats.map((stat) => {
             const IconComponent = (stat.icon && statIcons[stat.icon]) || Zap;
             return (
               <Card key={stat.id} className="bg-zinc-900/60 border-zinc-800 hover:border-zinc-700 transition-colors">
-                <CardContent className="p-5 flex items-center gap-4">
-                  <div className="w-10 h-10 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-500 shrink-0">
-                    <IconComponent className="w-5 h-5" />
+                <CardContent className="p-3.5 sm:p-5 flex items-center gap-3 sm:gap-4">
+                  <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-500 shrink-0">
+                    <IconComponent className="w-4 h-4 sm:w-5 sm:h-5" />
                   </div>
-                  <div>
-                    <p className="text-2xl font-bold text-zinc-50 tabular-nums tracking-tight">
+                  <div className="min-w-0">
+                    <p className="text-xl sm:text-2xl font-bold text-zinc-50 tabular-nums tracking-tight leading-tight">
                       <StatsCounter value={stat.value} />
                     </p>
-                    <p className="text-xs font-medium text-zinc-400 uppercase tracking-wider">
+                    <p className="text-[10px] sm:text-xs font-medium text-zinc-400 uppercase tracking-wider leading-tight mt-0.5">
                       {stat.label}
                     </p>
                   </div>
